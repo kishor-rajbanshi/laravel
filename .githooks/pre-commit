@@ -1,0 +1,47 @@
+#!/bin/sh
+
+# Runs Vite+ checks on staged frontend files, then formats staged PHP files
+# with Pint and runs PHPStan before each commit.
+# Files with unstaged changes are only checked, never rewritten, so
+# hunks left out of the commit are never staged by this hook.
+
+echo "Running Vite+ staged checks..."
+
+if ! npx --no-install vp staged; then
+    echo "Vite+ found issues in staged frontend files. Commit aborted."
+    exit 1
+fi
+
+staged_php_files() {
+    git diff --cached --name-only --diff-filter=ACMR -z -- '*.php'
+}
+
+if [ -z "$(staged_php_files | tr -d '\0')" ]; then
+    exit 0
+fi
+
+partially_staged_files=$(staged_php_files | xargs -0 git diff --name-only --)
+
+echo "Running Pint..."
+
+if [ -n "$partially_staged_files" ]; then
+    if ! staged_php_files | xargs -0 vendor/bin/pint --parallel --test; then
+        echo "Pint found style issues in partially staged files."
+        echo "Run 'composer lint', review the changes, stage them, then commit again."
+        exit 1
+    fi
+else
+    if ! staged_php_files | xargs -0 vendor/bin/pint --parallel; then
+        echo "Pint failed to format the code. Fix the issue above, then commit again."
+        exit 1
+    fi
+
+    staged_php_files | xargs -0 git add --
+fi
+
+echo "Running PHPStan..."
+
+if ! composer test:types; then
+    echo "PHPStan found errors. Commit aborted."
+    exit 1
+fi

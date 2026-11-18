@@ -1,0 +1,8 @@
+{
+    "preset": "laravel",
+    "exclude": ["tmp"],
+    "rules": {
+        "declare_strict_types": true,
+        "Pint/laravel_blade": true
+    }
+}
