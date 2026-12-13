@@ -64,7 +64,8 @@
         ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",
-            "@php artisan test"
+            "@php artisan test",
+            "@lint:test"
         ],
         "ide-helper": [
             "@php artisan ide-helper:generate --ansi",
@@ -73,6 +74,12 @@
         ],
         "ide-helper:auto": [
             "@php -r \"is_dir('vendor/barryvdh/laravel-ide-helper') && (getenv('APP_KEY') || preg_match('/^APP_KEY=\\S/m', (string) @file_get_contents('.env'))) && passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg(getenv('COMPOSER_BINARY')).' ide-helper --ansi');\""
+        ],
+        "lint": [
+            "pint --parallel"
+        ],
+        "lint:test": [
+            "pint --parallel --test"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",

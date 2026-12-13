@@ -1,0 +1,13 @@
+{
+    "preset": "laravel",
+    "notPath": [
+        "tmp",
+        "_ide_helper.php",
+        ".phpstorm.meta.php",
+        "_ide_helper_models.php"
+    ],
+    "rules": {
+        "declare_strict_types": true,
+        "Pint/laravel_blade": true
+    }
+}
