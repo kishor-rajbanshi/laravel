@@ -1,9 +1,25 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "kishor-rajbanshi/laravel",
     "type": "project",
     "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "homepage": "https://github.com/kishor-rajbanshi/laravel",
+    "keywords": [
+        "laravel",
+        "framework"
+    ],
+    "support": {
+        "issues": "https://github.com/kishor-rajbanshi/laravel/issues",
+        "source": "https://github.com/kishor-rajbanshi/laravel"
+    },
+    "authors": [
+        {
+            "name": "Kishor Rajbanshi",
+            "email": "kishorrajbanshi00@gmail.com",
+            "homepage": "https://kishorrajbanshi.com.np",
+            "role": "Maintainer"
+        }
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
