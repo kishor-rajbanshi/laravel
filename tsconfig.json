@@ -9,17 +9,10 @@
         "noEmit": true,
         "skipLibCheck": true,
         "isolatedModules": true,
-        "types": [
-            "vite/client"
-        ],
+        "types": ["vite/client"],
         "paths": {
-            "@/*": [
-                "./resources/js/*"
-            ]
+            "@/*": ["./resources/js/*"]
         }
     },
-    "include": [
-        "resources/js/**/*",
-        "vite.config.js"
-    ]
+    "include": ["resources/js/**/*", "vite.config.js"]
 }
