@@ -64,7 +64,8 @@
             "npm run build",
             "@ide-helper",
             "@php artisan boost:install --no-interaction --ansi",
-            "@git-hooks"
+            "@git-hooks",
+            "@insights:publish"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
@@ -115,6 +116,9 @@
             "@php -r \"is_dir('.git') || passthru('git init --quiet');\"",
             "@php -r \"is_dir('.git') && chmod('.githooks/pre-commit', 0755) && passthru('git config core.hooksPath .githooks');\""
         ],
+        "insights:publish": [
+            "@php artisan vendor:publish --provider=\"NunoMaduro\\\\PhpInsights\\\\Application\\\\Adapters\\\\Laravel\\\\InsightsServiceProvider\" --no-interaction"
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
@@ -133,7 +137,8 @@
             "@php artisan migrate --graceful --ansi",
             "@ide-helper:auto",
             "@php -r \"getenv('LARAVEL_INSTALLER_DEFER_HOOKS') || ! is_dir('vendor/laravel/boost') || passthru(escapeshellarg(PHP_BINARY).' artisan boost:install --no-interaction --ansi');\"",
-            "@git-hooks"
+            "@git-hooks",
+            "@insights:publish"
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
