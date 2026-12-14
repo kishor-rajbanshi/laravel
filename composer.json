@@ -38,7 +38,9 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "nunomaduro/phpinsights": "^2.14",
-        "phpunit/phpunit": "^12.5.12"
+        "pestphp/pest": "^4.7",
+        "pestphp/pest-plugin-laravel": "^4.1",
+        "pestphp/pest-plugin-type-coverage": "^4.0"
     },
     "autoload": {
         "psr-4": {
@@ -71,7 +73,9 @@
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test",
             "@lint:test",
-            "@types:check"
+            "@types:check",
+            "@type-coverage:check",
+            "@coverage:check"
         ],
         "ide-helper": [
             "@php artisan ide-helper:generate --ansi",
@@ -98,6 +102,13 @@
         "phpstan:baseline": [
             "phpstan --generate-baseline --memory-limit=1G",
             "@php -r \"file_put_contents('phpstan-baseline.neon', str_replace(chr(9), '    ', file_get_contents('phpstan-baseline.neon')));\""
+        ],
+        "type-coverage:check": [
+            "@php artisan test --type-coverage --min=100"
+        ],
+        "coverage:check": [
+            "@putenv XDEBUG_MODE=coverage",
+            "php -r \"exit(extension_loaded('pcov')||extension_loaded('xdebug')?1:0);\" && echo Skipping coverage: no driver found || php artisan test --coverage --min=100"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
