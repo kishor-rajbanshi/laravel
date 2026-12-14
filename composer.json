@@ -31,6 +31,7 @@
         "fakerphp/faker": "^1.23",
         "fruitcake/laravel-debugbar": "^4.4",
         "larastan/larastan": "^3.16",
+        "laravel/boost": "^2.11",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
         "laravel/pint": "^1.27",
@@ -59,7 +60,8 @@
             "@php artisan migrate --force",
             "npm install --ignore-scripts",
             "npm run build",
-            "@ide-helper"
+            "@ide-helper",
+            "@php artisan boost:install --no-interaction --ansi"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
@@ -103,7 +105,8 @@
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
-            "@ide-helper:auto"
+            "@ide-helper:auto",
+            "@php -r \"is_file('boost.json') && is_dir('vendor/laravel/boost') && passthru(escapeshellarg(PHP_BINARY).' artisan boost:sync-packages --ansi && '.escapeshellarg(PHP_BINARY).' artisan boost:update --ansi');\""
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
@@ -112,7 +115,8 @@
             "@php artisan key:generate --ansi",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --graceful --ansi",
-            "@ide-helper:auto"
+            "@ide-helper:auto",
+            "@php -r \"getenv('LARAVEL_INSTALLER_DEFER_HOOKS') || ! is_dir('vendor/laravel/boost') || passthru(escapeshellarg(PHP_BINARY).' artisan boost:install --no-interaction --ansi');\""
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
