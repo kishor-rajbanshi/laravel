@@ -63,7 +63,8 @@
             "npm install --ignore-scripts",
             "npm run build",
             "@ide-helper",
-            "@php artisan boost:install --no-interaction --ansi"
+            "@php artisan boost:install --no-interaction --ansi",
+            "@git-hooks"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
@@ -110,6 +111,10 @@
             "@putenv XDEBUG_MODE=coverage",
             "php -r \"exit(extension_loaded('pcov')||extension_loaded('xdebug')?1:0);\" && echo Skipping coverage: no driver found || php artisan test --coverage --min=100"
         ],
+        "git-hooks": [
+            "@php -r \"is_dir('.git') || passthru('git init --quiet');\"",
+            "@php -r \"is_dir('.git') && chmod('.githooks/pre-commit', 0755) && passthru('git config core.hooksPath .githooks');\""
+        ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
@@ -127,7 +132,8 @@
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --graceful --ansi",
             "@ide-helper:auto",
-            "@php -r \"getenv('LARAVEL_INSTALLER_DEFER_HOOKS') || ! is_dir('vendor/laravel/boost') || passthru(escapeshellarg(PHP_BINARY).' artisan boost:install --no-interaction --ansi');\""
+            "@php -r \"getenv('LARAVEL_INSTALLER_DEFER_HOOKS') || ! is_dir('vendor/laravel/boost') || passthru(escapeshellarg(PHP_BINARY).' artisan boost:install --no-interaction --ansi');\"",
+            "@git-hooks"
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
