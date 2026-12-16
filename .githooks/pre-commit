@@ -41,7 +41,7 @@ fi
 
 echo "Running PHPStan..."
 
-if ! composer test:types; then
+if ! composer types:check; then
     echo "PHPStan found errors. Commit aborted."
     exit 1
 fi
