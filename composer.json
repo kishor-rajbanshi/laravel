@@ -68,6 +68,17 @@
             "@git-hooks",
             "@insights:publish"
         ],
+        "kit:setup": [
+            "@kit:exclude-locks",
+            "@setup",
+            "@kit:unpublish-insights"
+        ],
+        "kit:exclude-locks": [
+            "@php -r \"is_file('.git/info/exclude') && file_put_contents('.git/info/exclude', implode(PHP_EOL, array_merge(file('.git/info/exclude', FILE_IGNORE_NEW_LINES), array_diff(['/composer.lock', '/package-lock.json'], file('.git/info/exclude', FILE_IGNORE_NEW_LINES)))).PHP_EOL);\""
+        ],
+        "kit:unpublish-insights": [
+            "@php -r \"is_file('config/insights.php') && sha1_file('config/insights.php') === sha1_file('vendor/nunomaduro/phpinsights/stubs/laravel.php') && unlink('config/insights.php');\""
+        ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "@php artisan dev"
