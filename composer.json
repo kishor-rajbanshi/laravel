@@ -174,7 +174,39 @@
             "cooldown": {
                 "period": "3 days",
                 "ignore": {
-                    "laravel/*": "We trust the Laravel packages"
+                    "laravel/*": "We trust the Laravel packages",
+                    "symfony/cache": {
+                        "constraint": "7.4.27 || 8.1.15 || 8.2.2",
+                        "reason": "Security fix is still in a cooldown period"
+                    },
+                    "symfony/error-handler": {
+                        "constraint": "7.4.27 || 8.1.15 || 8.2.2",
+                        "reason": "Security fix is still in a cooldown period"
+                    },
+                    "symfony/http-client": {
+                        "constraint": "7.4.27 || 8.1.15 || 8.2.2",
+                        "reason": "Security fix is still in a cooldown period"
+                    },
+                    "symfony/http-foundation": {
+                        "constraint": "7.4.27 || 8.1.15 || 8.2.2",
+                        "reason": "Security fix is still in a cooldown period"
+                    },
+                    "symfony/http-kernel": {
+                        "constraint": "7.4.27 || 8.1.15 || 8.2.2",
+                        "reason": "Security fix is still in a cooldown period"
+                    },
+                    "symfony/mailer": {
+                        "constraint": "7.4.27 || 8.1.15 || 8.2.2",
+                        "reason": "Security fix is still in a cooldown period"
+                    },
+                    "symfony/mime": {
+                        "constraint": "7.4.27 || 8.1.15 || 8.2.2",
+                        "reason": "Security fix is still in a cooldown period"
+                    },
+                    "symfony/routing": {
+                        "constraint": "7.4.27 || 8.1.15 || 8.2.2",
+                        "reason": "Security fix is still in a cooldown period"
+                    }
                 }
             }
         }
