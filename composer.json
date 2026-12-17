@@ -175,6 +175,14 @@
                 "period": "3 days",
                 "ignore": {
                     "laravel/*": "We trust the Laravel packages",
+                    "guzzlehttp/guzzle": {
+                        "constraint": "7.19.1 || 8.8.1",
+                        "reason": "Security fix is still in a cooldown period"
+                    },
+                    "guzzlehttp/psr7": {
+                        "constraint": "2.13.8 || 3.6.2",
+                        "reason": "Required by the guzzlehttp/guzzle security fix, which is still in a cooldown period"
+                    },
                     "symfony/cache": {
                         "constraint": "7.4.27 || 8.1.15 || 8.2.2",
                         "reason": "Security fix is still in a cooldown period"
