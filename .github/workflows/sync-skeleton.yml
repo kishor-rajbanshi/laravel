@@ -36,7 +36,8 @@ jobs:
           git merge-base --is-ancestor refs/upstream HEAD && exit 0
           git merge-base --is-ancestor refs/upstream origin/skeleton 2>/dev/null && exit 0
           git switch -c skeleton
-          if git merge --no-edit refs/upstream; then clean=1; else git merge --abort && git reset --hard refs/upstream; fi
+          # Keep files the kit deleted (e.g. CHANGELOG.md) deleted when upstream changes them.
+          if git merge --no-edit refs/upstream || { git status --porcelain | sed -n 's/^DU //p' | xargs -r git rm -q && git commit --no-edit; }; then clean=1; else git merge --abort && git reset --hard refs/upstream; fi
           git push --force origin skeleton
           [ -n "$(gh pr list --head skeleton --json number -q '.[].number')" ] || gh pr create --base main --head skeleton --title 'Sync Laravel skeleton' --body ''
           if [ -n "$clean" ]; then gh pr merge skeleton --auto --merge; else gh pr merge skeleton --disable-auto || true; fi
