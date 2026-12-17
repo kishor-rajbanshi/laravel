@@ -4,16 +4,30 @@
 # with Pint and runs PHPStan before each commit.
 # Files with unstaged changes are only checked, never rewritten, so
 # hunks left out of the commit are never staged by this hook.
+# Without node_modules, frontend and Blade files are skipped.
 
-echo "Running Vite+ staged checks..."
+pint_config=pint.json
+skipped_files=
 
-if ! npx --no-install vp staged; then
-    echo "Vite+ found issues in staged frontend files. Commit aborted."
-    exit 1
+if [ -d node_modules ]; then
+    echo "Running Vite+ staged checks..."
+
+    if ! npx --no-install vp staged; then
+        echo "Vite+ found issues in staged frontend files. Commit aborted."
+        exit 1
+    fi
+else
+    echo "node_modules not found. Skipping Vite+ and Blade checks."
+
+    # Pint refuses to run with the Blade rule enabled when Prettier is missing.
+    skipped_files=':(exclude)*.blade.php'
+    pint_config=$(mktemp)
+    trap 'rm -f "$pint_config"' EXIT
+    php -r '$config = json_decode(file_get_contents("pint.json"), true); unset($config["rules"]["Pint/laravel_blade"]); echo json_encode($config);' > "$pint_config"
 fi
 
 staged_php_files() {
-    git diff --cached --name-only --diff-filter=ACMR -z -- '*.php'
+    git diff --cached --name-only --diff-filter=ACMR -z -- '*.php' ${skipped_files:+"$skipped_files"}
 }
 
 if [ -z "$(staged_php_files | tr -d '\0')" ]; then
@@ -25,13 +39,13 @@ partially_staged_files=$(staged_php_files | xargs -0 git diff --name-only --)
 echo "Running Pint..."
 
 if [ -n "$partially_staged_files" ]; then
-    if ! staged_php_files | xargs -0 php vendor/bin/pint --parallel --test; then
+    if ! staged_php_files | xargs -0 php vendor/bin/pint --config "$pint_config" --parallel --test; then
         echo "Pint found style issues in partially staged files."
         echo "Run 'composer lint', review the changes, stage them, then commit again."
         exit 1
     fi
 else
-    if ! staged_php_files | xargs -0 php vendor/bin/pint --parallel; then
+    if ! staged_php_files | xargs -0 php vendor/bin/pint --config "$pint_config" --parallel; then
         echo "Pint failed to format the code. Fix the issue above, then commit again."
         exit 1
     fi
