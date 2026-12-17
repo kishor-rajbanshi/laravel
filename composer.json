@@ -67,7 +67,8 @@
             "@php artisan boost:install --no-interaction --ansi",
             "@git-hooks",
             "@insights:publish",
-            "@kit:remove-sync"
+            "@kit:remove-sync",
+            "@kit:rename-dependabot"
         ],
         "kit:setup": [
             "@putenv KIT_SETUP=1",
@@ -80,6 +81,9 @@
         ],
         "kit:remove-sync": [
             "@php -r \"getenv('KIT_SETUP') || ! is_file('.github/workflows/sync-skeleton.yml') || unlink('.github/workflows/sync-skeleton.yml');\""
+        ],
+        "kit:rename-dependabot": [
+            "@php -r \"getenv('KIT_SETUP') || ! is_file('.github/dependabot.yml.dist') || rename('.github/dependabot.yml.dist', '.github/dependabot.yml');\""
         ],
         "kit:unpublish-insights": [
             "@php -r \"is_file('config/insights.php') && sha1_file('config/insights.php') === sha1_file('vendor/nunomaduro/phpinsights/stubs/laravel.php') && unlink('config/insights.php');\""
@@ -146,7 +150,8 @@
             "@php -r \"is_file('boost.json') && is_dir('vendor/laravel/boost') && passthru(escapeshellarg(PHP_BINARY).' artisan boost:sync-packages --ansi && '.escapeshellarg(PHP_BINARY).' artisan boost:update --ansi');\""
         ],
         "post-root-package-install": [
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@kit:rename-dependabot"
         ],
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi",
@@ -155,8 +160,7 @@
             "@ide-helper:auto",
             "@php -r \"getenv('LARAVEL_INSTALLER_DEFER_HOOKS') || ! is_dir('vendor/laravel/boost') || passthru(escapeshellarg(PHP_BINARY).' artisan boost:install --no-interaction --ansi');\"",
             "@git-hooks",
-            "@insights:publish",
-            "@kit:remove-sync"
+            "@insights:publish"
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
