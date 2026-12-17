@@ -9,3 +9,4 @@
 /.github/dependabot.yml export-ignore
 /.github/workflows/sync-skeleton.yml export-ignore
 .styleci.yml export-ignore
+LICENSE export-ignore
