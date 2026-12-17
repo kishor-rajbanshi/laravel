@@ -1,0 +1,42 @@
+name: Sync Skeleton
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'laravel/laravel branch (default: its default branch)'
+
+permissions: {}
+
+concurrency: ${{ github.workflow }}
+
+jobs:
+  sync:
+    if: github.repository == 'kishor-rajbanshi/laravel'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.SKELETON_SYNC_TOKEN }}
+
+      - name: Merge skeleton
+        env:
+          GH_TOKEN: ${{ secrets.SKELETON_SYNC_TOKEN }}
+          BRANCH: ${{ inputs.branch || 'HEAD' }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags https://github.com/laravel/laravel.git "+$BRANCH:refs/upstream"
+          git merge-base --is-ancestor refs/upstream HEAD && exit 0
+          git merge-base --is-ancestor refs/upstream origin/skeleton 2>/dev/null && exit 0
+          git switch -c skeleton
+          if git merge --no-edit refs/upstream; then clean=1; else git merge --abort && git reset --hard refs/upstream; fi
+          git push --force origin skeleton
+          [ -n "$(gh pr list --head skeleton --json number -q '.[].number')" ] || gh pr create --base main --head skeleton --title 'Sync Laravel skeleton' --body ''
+          if [ -n "$clean" ]; then gh pr merge skeleton --auto --merge; else gh pr merge skeleton --disable-auto || true; fi
