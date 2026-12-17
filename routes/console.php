@@ -12,20 +12,22 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('boost:sync-packages', function (Config $config, ProjectManager $project): void {
-    $configuredPackages = $config->getPackages();
+if (class_exists(Config::class)) {
+    Artisan::command('boost:sync-packages', function (Config $config, ProjectManager $project): void {
+        $configuredPackages = $config->getPackages();
 
-    $newPackages = ThirdPartyPackage::discover($project)
-        ->keys()
-        ->reject(fn (string $name): bool => in_array($name, $configuredPackages, true))
-        ->values()
-        ->all();
+        $newPackages = ThirdPartyPackage::discover($project)
+            ->keys()
+            ->reject(fn (string $name): bool => in_array($name, $configuredPackages, true))
+            ->values()
+            ->all();
 
-    if ($newPackages === []) {
-        return;
-    }
+        if ($newPackages === []) {
+            return;
+        }
 
-    $config->setPackages([...$configuredPackages, ...$newPackages]);
+        $config->setPackages([...$configuredPackages, ...$newPackages]);
 
-    $this->info('Added Boost packages: '.implode(', ', $newPackages));
-})->purpose('Opt every direct dependency that ships Boost guidelines or skills into boost.json');
+        $this->info('Added Boost packages: '.implode(', ', $newPackages));
+    })->purpose('Opt every direct dependency that ships Boost guidelines or skills into boost.json');
+}
