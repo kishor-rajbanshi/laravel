@@ -127,7 +127,7 @@
             "@php -r \"file_put_contents('phpstan-baseline.neon', str_replace(chr(9), '    ', file_get_contents('phpstan-baseline.neon')));\""
         ],
         "type-coverage:check": [
-            "@php artisan test --type-coverage --min=100"
+            "@php artisan test --type-coverage --min=100 --memory-limit=1G"
         ],
         "coverage:check": [
             "@putenv XDEBUG_MODE=coverage",
