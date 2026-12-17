@@ -20,7 +20,7 @@ A frontend-agnostic [Laravel 13](https://laravel.com) starter kit. It stays clos
 | Testing       | [Pest](https://pestphp.com) in parallel, with 100% type coverage and 100% code coverage required                                                                                                                                            |
 | Code quality  | [Pint](https://laravel.com/docs/pint) for PHP and Blade, [Larastan](https://github.com/larastan/larastan) at the `max` level, [Rector](https://getrector.com) with Laravel rules, [PHP Insights](https://github.com/nunomaduro/phpinsights) |
 | Frontend      | [Vite+](https://viteplus.dev) for building, linting and formatting, [Tailwind CSS 4](https://tailwindcss.com), TypeScript                                                                                                                   |
-| Debugging     | [Debugbar](https://github.com/fruitcake/laravel-debugbar), [Pail](https://laravel.com/docs/logging#tailing-log-messages-using-pail)                                                                                                         |
+| Debugging     | [Telescope](https://laravel.com/docs/telescope), [Debugbar](https://github.com/fruitcake/laravel-debugbar), [Pail](https://laravel.com/docs/logging#tailing-log-messages-using-pail)                                                        |
 | AI and editor | [Laravel Boost](https://laravel.com/docs/boost), [Laravel Brain](https://github.com/laramint/laravel-brain), [Pao](https://github.com/laravel/pao), [IDE Helper](https://github.com/barryvdh/laravel-ide-helper)                            |
 | Automation    | Pre-commit hook, Dependabot, and GitHub workflows for tests, linting and deployment                                                                                                                                                         |
 
@@ -64,6 +64,8 @@ composer dev
 ```
 
 New projects use SQLite. To use another database, change the `DB_*` values in `.env` and run `php artisan migrate`.
+
+Telescope is available at <http://localhost:8000/telescope>, only when `APP_ENV` is `local`. Run `php artisan telescope:clear` to delete its recorded data, or set `TELESCOPE_ENABLED=false` in `.env` to turn it off.
 
 > [!NOTE]
 > `composer setup` generates a new `APP_KEY` each time it runs, so use it only for the first setup.
