@@ -95,10 +95,10 @@
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test",
-            "@lint:test",
-            "@types:check",
-            "@type-coverage:check",
-            "@coverage:check"
+            "@lint:test @no_additional_args",
+            "@types:check @no_additional_args",
+            "@type-coverage:check @no_additional_args",
+            "@coverage:check @no_additional_args"
         ],
         "ide-helper": [
             "@php artisan ide-helper:generate --ansi",
@@ -127,7 +127,7 @@
             "@php -r \"file_put_contents('phpstan-baseline.neon', str_replace(chr(9), '    ', file_get_contents('phpstan-baseline.neon')));\""
         ],
         "type-coverage:check": [
-            "@php artisan test --type-coverage --min=100 --memory-limit=1G"
+            "pest --type-coverage --min=100 --memory-limit=1G"
         ],
         "coverage:check": [
             "@putenv XDEBUG_MODE=coverage",
