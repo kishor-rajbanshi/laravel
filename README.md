@@ -1,58 +1,199 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Starter Kit
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Tests](https://github.com/kishor-rajbanshi/laravel/actions/workflows/tests.yml/badge.svg)](https://github.com/kishor-rajbanshi/laravel/actions/workflows/tests.yml)
 
-## About Laravel
+A frontend-agnostic [Laravel 13](https://laravel.com) starter kit. It stays close to the official Laravel skeleton and adds strict code quality tools, AI tooling, Git hooks, and GitHub workflows for testing and deployment. It doesn't include authentication or a frontend framework, so you can add React, Vue, Svelte or Livewire, or build an API.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- [What's included](#whats-included)
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [Commands](#commands)
+- [Pre-commit hook](#pre-commit-hook)
+- [GitHub workflows](#github-workflows)
+- [Deployment](#deployment)
+- [Working on the kit](#working-on-the-kit)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## What's included
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Area          | Tools                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Testing       | [Pest](https://pestphp.com) in parallel, with 100% type coverage and 100% code coverage required                                                                                                                                            |
+| Code quality  | [Pint](https://laravel.com/docs/pint) for PHP and Blade, [Larastan](https://github.com/larastan/larastan) at the `max` level, [Rector](https://getrector.com) with Laravel rules, [PHP Insights](https://github.com/nunomaduro/phpinsights) |
+| Frontend      | [Vite+](https://viteplus.dev) for building, linting and formatting, [Tailwind CSS 4](https://tailwindcss.com), TypeScript                                                                                                                   |
+| Debugging     | [Debugbar](https://github.com/fruitcake/laravel-debugbar), [Pail](https://laravel.com/docs/logging#tailing-log-messages-using-pail)                                                                                                         |
+| AI and editor | [Laravel Boost](https://laravel.com/docs/boost), [Laravel Brain](https://github.com/laramint/laravel-brain), [Pao](https://github.com/laravel/pao), [IDE Helper](https://github.com/barryvdh/laravel-ide-helper)                            |
+| Automation    | Pre-commit hook, Dependabot, and GitHub workflows for tests, linting and deployment                                                                                                                                                         |
 
-## Learning Laravel
+Every PHP file uses `declare(strict_types=1)`, and Pint adds it to new ones. Composer also waits 3 days before installing newly released packages, except Laravel's own and selected security fixes.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Requirements
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3 or newer
+- Composer
+- Node.js 22.18+, 24.11+ or 26+
+- PCOV or Xdebug, only if you want code coverage locally
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Getting started
 
-## Agentic Development
+With the [Laravel installer](https://laravel.com/docs/installation):
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```sh
+laravel new my-app --using=kishor-rajbanshi/laravel
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+With Composer:
 
-## Contributing
+```sh
+composer create-project kishor-rajbanshi/laravel my-app --stability=dev
+cd my-app
+npm install && npm run build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Or from a clone:
 
-## Code of Conduct
+```sh
+git clone https://github.com/kishor-rajbanshi/laravel.git my-app
+cd my-app
+composer setup
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Then start the app and open <http://localhost:8000>:
 
-## Security Vulnerabilities
+```sh
+composer dev
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+New projects use SQLite. To use another database, change the `DB_*` values in `.env` and run `php artisan migrate`.
+
+> [!NOTE]
+> `composer setup` generates a new `APP_KEY` each time it runs, so use it only for the first setup.
+
+## Commands
+
+### Everyday
+
+| Command               | What it does                                                       |
+| --------------------- | ------------------------------------------------------------------ |
+| `composer dev`        | Starts the server, queue worker, log viewer and Vite               |
+| `composer lint`       | Formats PHP and Blade files                                        |
+| `composer refactor`   | Applies Rector's improvements. Run `composer lint` afterwards      |
+| `npm run check:fix`   | Formats and lints the frontend files                               |
+| `npm run build`       | Builds the frontend. Use `npm run build:ssr` to also build for SSR |
+| `composer ide-helper` | Regenerates the IDE Helper files                                   |
+
+### Checks
+
+| Command                        | What it checks                                                |
+| ------------------------------ | ------------------------------------------------------------- |
+| `composer ci:check`            | Everything: the frontend check, then `composer test`          |
+| `composer test`                | Every PHP check below, plus the tests                         |
+| `composer refactor:test`       | Whether Rector would change anything                          |
+| `composer lint:test`           | PHP and Blade formatting                                      |
+| `composer types:check`         | Types, with PHPStan                                           |
+| `composer type-coverage:check` | 100% type coverage                                            |
+| `composer coverage:check`      | 100% code coverage. Skipped when PCOV or Xdebug isn't enabled |
+| `npm run check`                | Frontend formatting, linting and types                        |
+| `php artisan insights`         | Code quality scores. Not part of `composer test`              |
+
+Options after `--` go to Pest only:
+
+```sh
+composer test -- --filter=UserTest
+composer test -- --processes=4
+```
+
+To run the tests without parallel, use `vendor/bin/pest`.
+
+### Occasional
+
+| Command                     | What it does                                                                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `composer phpstan:baseline` | Saves the current PHPStan errors to `phpstan-baseline.neon`. Add that file to `includes` in `phpstan.neon.dist` |
+| `composer git-hooks`        | Turns on the pre-commit hook                                                                                    |
+| `php artisan brain:scan`    | Opens an interactive map of your application                                                                    |
+| `php artisan boost:install` | Chooses which AI agents Boost sets up. The generated files are ignored by Git, so each developer has their own  |
+
+## Pre-commit hook
+
+The installation turns on a hook in `.githooks/pre-commit`. Before each commit it:
+
+1. Fixes the staged frontend files with Vite+.
+2. Formats the staged PHP and Blade files with Pint.
+3. Runs PHPStan, if a PHP or Blade file is staged.
+
+Pint only checks, and never rewrites, when a PHP file is partly staged. Without `node_modules`, the frontend and Blade steps are skipped.
+
+## GitHub workflows
+
+| Workflow                    | Runs on                                      | What it does                                                                    |
+| --------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
+| `tests.yml`                 | Pull requests, pushes to `main`, and nightly | Runs `composer ci:check` on PHP 8.3, 8.4 and 8.5                                |
+| `lint.yml`                  | Every branch push                            | Fixes the code style and commits the result                                     |
+| `dependabot-auto-merge.yml` | Dependabot pull requests                     | Turns on auto-merge                                                             |
+| `deploy.yml`                | Pushes to `main`, version tags, and manually | Deploys to staging or production. Off by default, see [Deployment](#deployment) |
+
+Dependabot checks GitHub Actions, Composer and npm packages every week, and skips major versions of the Composer and npm ones.
+
+### Recommended repository settings
+
+1. **Require the tests.** Under **Settings → Rules → Rulesets**, require the `PHP 8.3`, `PHP 8.4` and `PHP 8.5` checks on `main`. Without this, Dependabot's pull requests can merge before the tests finish.
+2. **Allow auto-merge** and merge commits under **Settings → General**.
+3. **Add a token (optional).** GitHub doesn't run the tests on commits that `lint.yml` pushes with the default token. To fix that, create a fine-grained personal access token with read and write access to **Contents**, and save it as an Actions secret named `SKELETON_SYNC_TOKEN`.
+
+> [!IMPORTANT]
+> If you create your app on PHP 8.4 or newer, its `composer.lock` may contain packages that don't support PHP 8.3. Set `php-version` in `lint.yml` and the `php` list in `tests.yml` to the versions your app supports. Otherwise those workflows fail, and so do deployments.
+
+## Deployment
+
+`deploy.yml` connects to your server over SSH and runs `deploy.sh`, after the tests pass.
+
+| Trigger                            | Deploys           | To                 |
+| ---------------------------------- | ----------------- | ------------------ |
+| Push to `main`                     | `main`            | Staging            |
+| Push a tag like `v1.2.3`           | That tag          | Production         |
+| **Run workflow** button in Actions | Any branch or tag | Whichever you pick |
+
+To turn it on:
+
+1. On each server, install PHP, Composer and Node.js, clone your repository, and create its `.env` file with an `APP_KEY`.
+2. Under **Settings → Environments**, create `staging` and `production`. Add these to each one:
+
+    | Name              | Type     | Example           |
+    | ----------------- | -------- | ----------------- |
+    | `SSH_HOST`        | Variable | `203.0.113.10`    |
+    | `SSH_PORT`        | Variable | `22`              |
+    | `SSH_USERNAME`    | Variable | `deploy`          |
+    | `DEPLOY_PATH`     | Variable | `/var/www/my-app` |
+    | `SSH_PRIVATE_KEY` | Secret   | The private key   |
+
+3. Under **Settings → Secrets and variables → Actions → Variables**, add the repository variable `DEPLOY_ENABLED` with the value `true`. Until then, every deployment is skipped.
+
+`deploy.sh` puts the app in maintenance mode, updates the code, installs the dependencies, builds the frontend, caches the configuration, runs the migrations, and brings the app back up. It uses Bun, pnpm, Yarn or npm, depending on your lock file, and skips the frontend build if there isn't one.
+
+If a deployment fails partway, the app stays in maintenance mode. Fix the problem and deploy again, or deploy an earlier tag. Deploying an earlier tag doesn't undo migrations.
+
+## Working on the kit
+
+This section is for developing the starter kit itself, not for apps built from it.
+
+```sh
+git clone https://github.com/kishor-rajbanshi/laravel.git
+cd laravel
+composer kit:setup
+```
+
+`kit:setup` runs `composer setup`, but keeps the kit's own files in place and hides `composer.lock` and `package-lock.json` from Git, because the kit doesn't commit them.
+
+Some files differ between the kit and the apps built from it:
+
+| File                                  | In the kit                                  | In new apps                                          |
+| ------------------------------------- | ------------------------------------------- | ---------------------------------------------------- |
+| `.github/workflows/sync-skeleton.yml` | Merges Laravel's skeleton changes each week | Removed                                              |
+| `.github/dependabot.yml`              | Updates GitHub Actions only                 | Replaced by `dependabot.yml.dist`, which covers more |
+| `config/insights.php`                 | Not included                                | Published during installation                        |
+
+`sync-skeleton.yml` opens a pull request from the `skeleton` branch, which merges by itself once the tests pass. If there are conflicts, resolve them and use a merge commit, not a squash. It needs the `SKELETON_SYNC_TOKEN` secret, with read and write access to **Contents**, **Pull requests** and **Workflows**.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This starter kit is open-source software licensed under the [MIT license](https://github.com/kishor-rajbanshi/laravel/blob/main/LICENSE).
