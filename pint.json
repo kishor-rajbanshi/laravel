@@ -7,7 +7,6 @@
         "_ide_helper_models.php"
     ],
     "rules": {
-        "declare_strict_types": true,
-        "Pint/laravel_blade": true
+        "declare_strict_types": true
     }
 }

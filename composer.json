@@ -109,10 +109,10 @@
             "@php -r \"is_dir('vendor/barryvdh/laravel-ide-helper') && (getenv('APP_KEY') || preg_match('/^APP_KEY=\\S/m', (string) @file_get_contents('.env'))) && passthru(escapeshellarg(PHP_BINARY).' '.escapeshellarg(getenv('COMPOSER_BINARY')).' ide-helper --ansi');\""
         ],
         "lint": [
-            "pint --parallel"
+            "pint --parallel --blade"
         ],
         "lint:test": [
-            "pint --parallel --test"
+            "pint --parallel --blade --test"
         ],
         "types:check": [
             "phpstan --memory-limit=1G"
