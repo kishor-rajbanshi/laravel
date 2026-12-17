@@ -28,6 +28,6 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000"
+        "vite": "$vite"
     }
 }
