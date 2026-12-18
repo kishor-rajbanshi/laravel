@@ -71,7 +71,8 @@
             "@git-hooks",
             "@insights:publish",
             "@kit:remove-sync",
-            "@kit:rename-dependabot"
+            "@kit:rename-dependabot",
+            "@kit:remove-scripts"
         ],
         "kit:setup": [
             "@putenv KIT_SETUP=1",
@@ -87,6 +88,9 @@
         ],
         "kit:rename-dependabot": [
             "@php -r \"getenv('KIT_SETUP') || ! is_file('.github/dependabot.yml.dist') || rename('.github/dependabot.yml.dist', '.github/dependabot.yml');\""
+        ],
+        "kit:remove-scripts": [
+            "@php -r \"getenv('KIT_SETUP') || file_put_contents('composer.json', preg_replace(['/,\\s*\\x22@kit:[^\\x22]+\\x22/', '/^ {8}\\x22kit:.+?^ {8}\\],\\R/ms'], '', file_get_contents('composer.json')));\""
         ],
         "kit:unpublish-insights": [
             "@php -r \"is_file('config/insights.php') && sha1_file('config/insights.php') === sha1_file('vendor/nunomaduro/phpinsights/stubs/laravel.php') && unlink('config/insights.php');\""
@@ -161,7 +165,8 @@
         ],
         "post-root-package-install": [
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@kit:rename-dependabot"
+            "@kit:rename-dependabot",
+            "@kit:remove-scripts"
         ],
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi",

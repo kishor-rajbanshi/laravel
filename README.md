@@ -186,6 +186,8 @@ composer kit:setup
 
 `kit:setup` runs `composer setup`, but keeps the kit's own files in place and hides `composer.lock` and `package-lock.json` from Git, because the kit doesn't commit them.
 
+Don't run `composer setup` in the kit: it prepares a new app, so it removes the `kit:*` scripts and the kit's own files. Start the name of any kit-only script with `kit:`, and don't put it last in `scripts`, so that it gets removed from new apps.
+
 Some files differ between the kit and the apps built from it:
 
 | File                                  | In the kit                                  | In new apps                                          |
@@ -193,6 +195,7 @@ Some files differ between the kit and the apps built from it:
 | `.github/workflows/sync-skeleton.yml` | Merges Laravel's skeleton changes each week | Removed                                              |
 | `.github/dependabot.yml`              | Updates GitHub Actions only                 | Replaced by `dependabot.yml.dist`, which covers more |
 | `config/insights.php`                 | Not included                                | Published during installation                        |
+| `composer.json`                       | Includes the `kit:*` scripts                | `kit:*` scripts removed                              |
 
 `sync-skeleton.yml` opens a pull request from the `skeleton` branch, which merges by itself once the tests pass. If there are conflicts, resolve them and use a merge commit, not a squash. It needs the `CI_TOKEN` secret, with read and write access to **Contents**, **Pull requests** and **Workflows**.
 
