@@ -44,7 +44,7 @@ laravel new my-app --using=kishor-rajbanshi/laravel
 With Composer:
 
 ```sh
-composer create-project kishor-rajbanshi/laravel my-app --stability=dev
+composer create-project kishor-rajbanshi/laravel my-app
 cd my-app
 npm install && npm run build
 ```
@@ -125,11 +125,13 @@ The installation turns on a hook in `.githooks/pre-commit`. Before each commit i
 
 Pint only checks, and never rewrites, when a PHP file is partly staged. Without `node_modules`, the frontend and Blade steps are skipped.
 
+The hook stays fast by leaving out Rector, the tests and the coverage checks. Run `composer ci:check` before you push to catch those too.
+
 ## GitHub workflows
 
 | Workflow                    | Runs on                                      | What it does                                                                    |
 | --------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------- |
-| `tests.yml`                 | Pull requests, pushes to `main`, and nightly | Runs `composer ci:check` on PHP 8.3, 8.4 and 8.5                                |
+| `tests.yml`                 | Pull requests, pushes to `main`, and nightly | Runs `composer ci:check` on PHP 8.3, 8.4, 8.5 and 8.6                           |
 | `lint.yml`                  | Every branch push                            | Fixes the code style and commits the result                                     |
 | `dependabot-auto-merge.yml` | Dependabot pull requests                     | Turns on auto-merge                                                             |
 | `deploy.yml`                | Pushes to `main`, version tags, and manually | Deploys to staging or production. Off by default, see [Deployment](#deployment) |
@@ -138,7 +140,7 @@ Dependabot checks GitHub Actions, Composer and npm packages every week, and skip
 
 ### Recommended repository settings
 
-1. **Require the tests.** Under **Settings → Rules → Rulesets**, require the `PHP 8.3`, `PHP 8.4` and `PHP 8.5` checks on `main`. Without this, Dependabot's pull requests can merge before the tests finish.
+1. **Require the tests.** Under **Settings → Rules → Rulesets**, require the `PHP 8.3`, `PHP 8.4`, `PHP 8.5` and `PHP 8.6` checks on `main`. Without this, Dependabot's pull requests can merge before the tests finish.
 2. **Allow auto-merge** and merge commits under **Settings → General**.
 3. **Add a token (optional).** GitHub doesn't run the tests on commits that `lint.yml` pushes with the default token. To fix that, create a fine-grained personal access token with read and write access to **Contents**, and save it as an Actions secret named `CI_TOKEN`.
 
