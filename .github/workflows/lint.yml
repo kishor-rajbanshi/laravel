@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Commits pushed with the default token do not trigger the Tests workflow.
-          token: ${{ secrets.SKELETON_SYNC_TOKEN || github.token }}
+          token: ${{ secrets.CI_TOKEN || github.token }}
 
       - name: Ignore lock files missing from repository
         run: |

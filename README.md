@@ -140,7 +140,7 @@ Dependabot checks GitHub Actions, Composer and npm packages every week, and skip
 
 1. **Require the tests.** Under **Settings → Rules → Rulesets**, require the `PHP 8.3`, `PHP 8.4` and `PHP 8.5` checks on `main`. Without this, Dependabot's pull requests can merge before the tests finish.
 2. **Allow auto-merge** and merge commits under **Settings → General**.
-3. **Add a token (optional).** GitHub doesn't run the tests on commits that `lint.yml` pushes with the default token. To fix that, create a fine-grained personal access token with read and write access to **Contents**, and save it as an Actions secret named `SKELETON_SYNC_TOKEN`.
+3. **Add a token (optional).** GitHub doesn't run the tests on commits that `lint.yml` pushes with the default token. To fix that, create a fine-grained personal access token with read and write access to **Contents**, and save it as an Actions secret named `CI_TOKEN`.
 
 > [!IMPORTANT]
 > If you create your app on PHP 8.4 or newer, its `composer.lock` may contain packages that don't support PHP 8.3. Set `php-version` in `lint.yml` and the `php` list in `tests.yml` to the versions your app supports. Otherwise those workflows fail, and so do deployments.
@@ -194,7 +194,7 @@ Some files differ between the kit and the apps built from it:
 | `.github/dependabot.yml`              | Updates GitHub Actions only                 | Replaced by `dependabot.yml.dist`, which covers more |
 | `config/insights.php`                 | Not included                                | Published during installation                        |
 
-`sync-skeleton.yml` opens a pull request from the `skeleton` branch, which merges by itself once the tests pass. If there are conflicts, resolve them and use a merge commit, not a squash. It needs the `SKELETON_SYNC_TOKEN` secret, with read and write access to **Contents**, **Pull requests** and **Workflows**.
+`sync-skeleton.yml` opens a pull request from the `skeleton` branch, which merges by itself once the tests pass. If there are conflicts, resolve them and use a merge commit, not a squash. It needs the `CI_TOKEN` secret, with read and write access to **Contents**, **Pull requests** and **Workflows**.
 
 ## License
 
