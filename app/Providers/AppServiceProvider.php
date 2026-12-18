@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use Illuminate\Database\Console\Seeds\SeedCommand;
+use Illuminate\Foundation\Console\KeyGenerateCommand;
+use Illuminate\Queue\Console\ClearCommand as QueueClearCommand;
+use Illuminate\Queue\Console\FlushFailedCommand;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Telescope\TelescopeServiceProvider;
 
@@ -22,7 +27,24 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->prohibitDestructiveCommands();
+    }
+
+    /**
+     * Prohibit commands that destroy data from running in production.
+     *
+     * Covers db:wipe, migrate:fresh, migrate:refresh, migrate:reset,
+     * migrate:rollback, db:seed, key:generate, queue:clear and queue:flush.
+     */
+    private function prohibitDestructiveCommands(): void
+    {
+        $isProduction = $this->app->isProduction();
+
+        DB::prohibitDestructiveCommands($isProduction);
+        SeedCommand::prohibit($isProduction);
+        KeyGenerateCommand::prohibit($isProduction);
+        QueueClearCommand::prohibit($isProduction);
+        FlushFailedCommand::prohibit($isProduction);
     }
 
     /**
