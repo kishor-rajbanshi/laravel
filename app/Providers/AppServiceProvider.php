@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use Illuminate\Database\Console\Seeds\SeedCommand;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Console\KeyGenerateCommand;
 use Illuminate\Queue\Console\ClearCommand as QueueClearCommand;
 use Illuminate\Queue\Console\FlushFailedCommand;
@@ -28,6 +29,16 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->prohibitDestructiveCommands();
+        $this->enableStrictModels();
+    }
+
+    /**
+     * Throw on lazy loading, discarded attributes and missing attributes
+     * everywhere except production.
+     */
+    private function enableStrictModels(): void
+    {
+        Model::shouldBeStrict(! $this->app->isProduction());
     }
 
     /**
