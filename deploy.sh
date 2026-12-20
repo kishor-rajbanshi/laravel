@@ -59,6 +59,8 @@ deploy() {
 
     sync_code
     install_php_dependencies
+
+    php artisan optimize:clear --except=cache
     build_frontend
 
     php artisan optimize
